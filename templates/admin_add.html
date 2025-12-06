@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div style="margin-bottom: 20px;">
+        <h2 style="color: #2196F3; margin: 0;">
+            <i class="fa fa-user-plus"></i> Add New Administrator
+        </h2>
+        <p style="color: #666; margin-top: 5px;">Create new admin account</p>
+    </div>
+    
+    <div class="card">
+        <form action="{{ url_for('admin_add') }}" method="POST">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Name</label>
+                    <input type="text" 
+                           name="name" 
+                           placeholder="Enter administrator name"
+                           required
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                </div>
+                
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Email</label>
+                    <input type="email" 
+                           name="email" 
+                           placeholder="admin@school.edu"
+                           required
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                </div>
+                
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Password</label>
+                    <input type="password" 
+                           name="password" 
+                           placeholder="Enter password (min 6 characters)"
+                           required
+                           minlength="6"
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-success" style="flex: 1;">
+                    <i class="fa fa-save"></i> SAVE ADMIN
+                </button>
+                <a href="{{ url_for('admin_users') }}" class="btn btn-primary" style="flex: 1;">
+                    <i class="fa fa-times"></i> CANCEL
+                </a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Back Button -->
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('admin_users') }}" class="btn btn-primary">
+            <i class="fa fa-arrow-left"></i> Back to User Management
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="table-header">
+        <h2 style="margin: 0;"><i class="fa fa-user-plus"></i> ADD NEW STUDENT</h2>
+    </div>
+    
+    <div style="display: flex; gap: 30px; margin-top: 20px;">
+        <!-- Left Column - Form and Camera -->
+        <div style="flex: 1;">
+            <div class="card">
+                <h3 style="color: #2196F3; margin-bottom: 20px;">CAMERA VIEWER</h3>
+                
+                <center>
+                    <div id="camera" style="border: 2px solid #ddd; width: 100%; height: 250px; border-radius: 8px; overflow: hidden; background: #f5f5f5;"></div>
+                </center>
+                
+                <center style="margin: 15px 0;">
+                    <button type="button" class="btn-primary" onclick="take()">
+                        <i class="fa fa-camera"></i> SNAP PHOTO
+                    </button>
+                </center>
+                
+                <form method="post" action="/save" style="margin-top: 20px;">
+                    <input type="hidden" name="image" id="imgdata">
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label>IDNO</label>
+                            <input class="form-input" name="idno" id="idno" placeholder="0001" onkeyup="updatePreview()" required>
+                        </div>
+                        <div>
+                            <label>COURSE</label>
+                            <input class="form-input" name="course" id="course" placeholder="BSIT" onkeyup="updatePreview()" required>
+                        </div>
+                        <div>
+                            <label>LASTNAME</label>
+                            <input class="form-input" name="lastname" id="lastname" placeholder="DURANO" onkeyup="updatePreview()" required>
+                        </div>
+                        <div>
+                            <label>FIRSTNAME</label>
+                            <input class="form-input" name="firstname" id="firstname" placeholder="DENNIS" onkeyup="updatePreview()" required>
+                        </div>
+                        <div>
+                            <label>LEVEL</label>
+                            <input class="form-input" name="level" id="level" placeholder="4" onkeyup="updatePreview()" required>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; text-align: right;">
+                        <button type="submit" class="btn-success">
+                            <i class="fa fa-save"></i> SAVE STUDENT
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Right Column - Preview -->
+        <div style="flex: 1;">
+            <div class="card">
+                <h3 style="color: #2196F3; margin-bottom: 20px;">STUDENT PREVIEW</h3>
+                
+                <center>
+                    <img id="previewpic" src="" 
+                         style="width: 200px; height: 200px; border-radius: 50%; border: 3px solid #2196F3; object-fit: cover; background: #f5f5f5;">
+                </center>
+                
+                <div style="margin-top: 30px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px 0; width: 40%;"><strong>IDNO</strong></td>
+                            <td id="p_idno" style="padding: 12px 0;">-</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px 0;"><strong>LASTNAME</strong></td>
+                            <td id="p_lastname" style="padding: 12px 0;">-</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px 0;"><strong>FIRSTNAME</strong></td>
+                            <td id="p_firstname" style="padding: 12px 0;">-</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px 0;"><strong>COURSE</strong></td>
+                            <td id="p_course" style="padding: 12px 0;">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px 0;"><strong>LEVEL</strong></td>
+                            <td id="p_level" style="padding: 12px 0;">-</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <!-- QR Code Section -->
+                <div style="margin-top: 30px; text-align: center;">
+                    <h4 style="color: #2196F3;">STUDENT QR CODE</h4>
+                    <div id="qrcode" style="width: 180px; height: 180px; margin: 10px auto; padding: 10px; border: 1px solid #ddd; background: white;"></div>
+                    <small style="color: #666;">Scan this code for attendance</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/webcam.min.js') }}"></script>
+<script>
+window.addEventListener("load", function () {
+    Webcam.set({
+        width: 400,
+        height: 250,
+        image_format: 'png',
+        jpeg_quality: 90,
+        constraints: {
+            facingMode: 'user'
+        }
+    });
+    Webcam.attach('#camera');
+});
+
+function take(){
+    Webcam.snap(function(data){
+        document.getElementById("imgdata").value = data;
+        document.getElementById("previewpic").src = data;
+    });
+}
+
+function updatePreview(){
+    const idno = document.getElementById("idno").value;
+    const lastname = document.getElementById("lastname").value;
+    const firstname = document.getElementById("firstname").value;
+    const course = document.getElementById("course").value;
+    const level = document.getElementById("level").value;
+    
+    // Update preview text
+    document.getElementById("p_idno").innerText = idno || "-";
+    document.getElementById("p_lastname").innerText = lastname || "-";
+    document.getElementById("p_firstname").innerText = firstname || "-";
+    document.getElementById("p_course").innerText = course || "-";
+    document.getElementById("p_level").innerText = level || "-";
+    
+    // Generate QR code if IDNO is entered
+    if (idno) {
+        const qrText = idno; // Just the ID for scanning
+        
+        // Clear previous QR code
+        document.getElementById('qrcode').innerHTML = '';
+        
+        // Generate new QR code
+        new QRCode(document.getElementById("qrcode"), {
+            text: qrText,
+            width: 160,
+            height: 160,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    } else {
+        // Clear QR code if no IDNO
+        document.getElementById('qrcode').innerHTML = '';
+    }
+}
+</script>
+{% endblock %}

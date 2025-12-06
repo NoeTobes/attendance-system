@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="table-header">
+        <h2 style="margin: 0;"><i class="fa fa-edit"></i> STUDENT MANAGEMENT</h2>
+    </div>
+    
+    <div style="display: flex; gap: 30px; margin-top: 20px;">
+        <!-- Student Details Card -->
+        <div style="flex: 1;">
+            <div class="card" style="text-align: center;">
+                <fieldset style="border: 2px solid #2196F3; border-radius: 8px; padding: 20px;">
+                    <legend style="color: #2196F3; font-weight: bold; padding: 0 10px;">STUDENT DETAILS</legend>
+                    
+                    <center>
+                        <img id="studentpic" 
+                             src="{{ url_for('static', filename='img/silhouette.jpg') }}"
+                             class="student-profile-img">
+                    </center>
+
+                    <div style="text-align: left; margin-top: 20px;">
+                        <p><strong>IDNO:</strong> <span id="idno" style="float: right;">-</span></p>
+                        <p><strong>LASTNAME:</strong> <span id="lastname" style="float: right;">-</span></p>
+                        <p><strong>FIRSTNAME:</strong> <span id="firstname" style="float: right;">-</span></p>
+                        <p><strong>COURSE:</strong> <span id="course" style="float: right;">-</span></p>
+                        <p><strong>LEVEL:</strong> <span id="level" style="float: right;">-</span></p>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        <!-- Students List -->
+        <div style="flex: 2;">
+            <div class="card">
+                <h3 style="color: #2196F3; margin-bottom: 20px;">ALL STUDENTS</h3>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>IDNO</th>
+                            <th>NAME</th>
+                            <th>COURSE</th>
+                            <th>LEVEL</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in students %}
+                        <tr onclick="showDetails('{{s.idno}}')" style="cursor: pointer;">
+                            <td><strong>{{ s.idno }}</strong></td>
+                            <td>{{ s.lastname }}, {{ s.firstname }}</td>
+                            <td>{{ s.course }}</td>
+                            <td>{{ s.level }}</td>
+                            <td>
+                                <a href="{{ url_for('edit', idno=s.idno) }}" title="View" style="margin-right: 10px;">
+                                    <i class="fa fa-eye" style="color: #2196F3;"></i>
+                                </a>
+                                &nbsp;&nbsp;
+                                <a href="{{ url_for('delete', idno=s.idno) }}" 
+                                   onclick="return confirm('Delete this student?')" title="Delete">
+                                    <i class="fa fa-trash" style="color: #f44336;"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showDetails(id){
+    fetch("/details/" + id)
+    .then(res => res.json())
+    .then(data => {
+        let img;
+        if (!img || img === "") {
+            img = "{{ url_for('static', filename='img/silhouette.jpg') }}";
+        } else {
+            img = "/" + img;
+        }
+
+        document.getElementById("studentpic").src = img;
+        document.getElementById("idno").innerText = data.idno || "-";
+        document.getElementById("lastname").innerText = data.lastname || "-";
+        document.getElementById("firstname").innerText = data.firstname || "-";
+        document.getElementById("course").innerText = data.course || "-";
+        document.getElementById("level").innerText = data.level || "-";
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/w3.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2196F3, #0D47A1);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+        
+        .login-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .login-header .class-info {
+            font-size: 14px;
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .login-title {
+            text-align: center;
+            color: #2196F3;
+            margin-bottom: 25px;
+        }
+        
+        .login-title h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #2196F3;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-login:hover {
+            background: #1976D2;
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .alert-success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #f44336;
+        }
+        
+        .alert-info {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .password-toggle {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 15px;
+            }
+            
+            .login-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header"> 	
+            <p class="class-info">Attendance Management System</p>
+        </div>
+        
+        <div class="login-card">
+            <div class="login-title">
+                <h2><i class="fa fa-lock"></i> ADMIN LOGIN</h2>
+            </div>
+            
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'success' if category == 'success' else 'error' if category == 'error' else 'info' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <form method="POST" action="{{ url_for('admin_login') }}">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" 
+                           name="email" 
+                           class="form-input" 
+                           placeholder="admin@school.edu"
+                           required>
+                </div>
+                
+                <div class="form-group password-toggle">
+                    <label class="form-label">Password</label>
+                    <input type="password" 
+                           name="password" 
+                           id="password"
+                           class="form-input" 
+                           placeholder="••••••••"
+                           required>
+                    <button type="button" class="toggle-password" onclick="togglePassword()">
+                        <i class="fa fa-eye"></i>
+                    </button>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fa fa-sign-in"></i> LOGIN
+                </button>
+            </form>
+            
+            <div style="margin-top: 20px; text-align: center; font-size: 13px; color: #666;">
+                <p>Default credentials: admin@school.edu / admin123</p>
+            </div>
+        </div>
+        
+        <div class="login-footer">
+            Copyright © NOE G. TOBES , 2025
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'fa fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'fa fa-eye';
+            }
+        }
+        
+        // Auto-focus on email input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('input[name="email"]').focus();
+        });
+        
+        // Handle form submission
+        document.querySelector('form').addEventListener('submit', function() {
+            const button = document.querySelector('.btn-login');
+            button.innerHTML = '<i class="fa fa-spinner fa-spin"></i> LOGGING IN...';
+            button.disabled = true;
+        });
+    </script>
+</body>
+</html>

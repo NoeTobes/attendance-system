@@ -1,0 +1,96 @@
+/* Additional Custom Styles */
+
+/* Print styles */
+@media print {
+    .sidebar, .header-title, button, a {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+}
+
+/* Animation for status updates */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Badge styles */
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-primary {
+    background: #2196F3;
+    color: white;
+}
+
+.badge-success {
+    background: #4CAF50;
+    color: white;
+}
+
+.badge-warning {
+    background: #ff9800;
+    color: white;
+}
+
+/* Loading spinner */
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #2196F3;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .student-profile-img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .data-table {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .student-profile-img {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .nav-item {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .btn-primary, .btn-success {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+}
